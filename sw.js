@@ -6,7 +6,7 @@ self.addEventListener('push', (e) => {
   let d = {}
   try { d = e.data.json() } catch { /* tom besked */ }
   e.waitUntil(self.registration.showNotification(d.titel || 'Livsside', {
-    body: d.tekst || '', tag: d.id, silent: !!d.lydloes, icon: 'ikon-192.png', data: { id: d.id },
+    body: d.tekst || '', tag: d.id, silent: !!d.lydloes, requireInteraction: true, icon: 'ikon-192.png', data: { id: d.id },
   }))
 })
 
